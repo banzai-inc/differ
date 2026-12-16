@@ -112,6 +112,12 @@ There is a leiningen alias that makes it easy to run the tests against supported
 > lein all-tests
 ```
 
+To run the tests on Clojurescript with node, build them and then run the result:
+
+```bash
+> clojure -M:cljs-test && node target/cljs-test/main.js
+```
+
 ## License
 
 Copyright © 2014-2019 Robin Heggelund Hansen.
