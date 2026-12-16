@@ -15,7 +15,7 @@ This is a forked from [robinheghan/differ](https://github.com/robinheghan/differ
 This fork is available by adding git coordinates in deps.edn:
 
 ```clojure
-  :deps    {io.github.banzai-inc/differ {:git/tag "v0.4.0" :git/sha "08e964af0ccfc2149a4ba98de1498cb640d6af0c"}}
+  :deps    {io.github.banzai-inc/differ {:git/tag "v0.4.1" :git/sha "5f243e2fd183fd8f5d66d143a395bd5cb2e0926d"}}
 ```
 
 ## Usage
