@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.1
+
+- Performance: `alterations` and `removals` return at once when old and new
+  collections are `identical?`, so subtrees shared by reference are not
+  walked. Output is unchanged, in value and type. NaN is not equal
+  to itself, so a collection holding NaN could differ from itself: NaN values
+  in ClojureScript, and a small map with a NaN key on the JVM. When both
+  arguments are the same reference, such a collection no longer reports a
+  difference.
+- Performance: list diffs are built with `rseq`, and `vec-removals` seeds its
+  transient without a temporary vector.
+
 ## 0.4.0
 
 - Update dependencies and build targets

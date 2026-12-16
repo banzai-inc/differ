@@ -59,8 +59,8 @@
             (list (list (list ) #{} (list false 0.4788818359375)) [true] #{#{:+?/N92a}} \" "D" #{:Bb. -41627433298775N false} {})]
            [(list 0 0 0 0 0 0 0 0 [0 0 0 0 0 0 0 0 0 0 0 0 0 [1 1 2]])
             (list 0 0 0 0 0 0 0 0 [0 0 0 0 0 0 0 0 0 0 0 0 0 []])]
-           [(list [#differ.gen_test.TestRecord{:x 0}]) (list [0])]
-           [{0 #differ.gen_test.TestRecord{:x 0}} {0 {}}]]]
+           [(list [(->TestRecord 0)]) (list [0])]
+           [{0 (->TestRecord 0)} {0 {}}]]]
     (testing (pr-str 'round-trip old '-> new)
       (is (= new (core/patch old (core/diff old new)))
           (pr-str 'round-trip 'failed 'given 'diff (core/diff old new))))))
@@ -103,7 +103,7 @@
   (bi-describe (list (list (list 1N))) (list (list (list ) #{} (list false 0.4788818359375)) [true] #{#{:+?/N92a}} \" "D" #{:Bb. -41627433298775N false} {}))
   (bi-describe (list 0 0 0 0 0 0 0 0 [0 0 0 0 0 0 0 0 0 0 0 0 0 [1 1 2]])
                (list 0 0 0 0 0 0 0 0 [0 0 0 0 0 0 0 0 0 0 0 0 0 []]))
-  (bi-describe (list [#differ.gen_test.TestRecord{:x 0}]) (list [0]))
-  (bi-describe (list 0 [#differ.gen_test.TestRecord{:x 0}]) (list 0 [#differ.gen_test.TestRecord{:x -1}]))
-  (bi-describe {0 #differ.gen_test.TestRecord{:x 0}} {0 {}})
+  (bi-describe (list [(->TestRecord 0)]) (list [0]))
+  (bi-describe (list 0 [(->TestRecord 0)]) (list 0 [(->TestRecord -1)]))
+  (bi-describe {0 (->TestRecord 0)} {0 {}})
   :-)
