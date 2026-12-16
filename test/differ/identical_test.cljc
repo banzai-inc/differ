@@ -44,23 +44,23 @@
 (defn- same-type? [a b]
   (and (= a b) (= (type a) (type b))))
 
-;; Output for diff of an input with itself, recorded from v0.4.0.
+;; Expected output for the diff of an input with itself.
 (deftest identical-input-matches-baseline
   (let [sorted-map-input (sorted-map :a 1)
         sorted-set-input (sorted-set 1 2)]
     (doseq [[label x alts rems]
-            [[:map        {:a {:b 1}}         {}         {}]
-             [:sorted-map sorted-map-input    {}         {}]
-             [:vector     [1 [2]]             []         []]
-             [:vector-nil [1 nil]             []         []]
-             [:vector-nan [nan]             []         []]
-             [:set        #{1 #{2}}           #{}        #{}]
-             [:sorted-set sorted-set-input    (sorted-set) (sorted-set)]
-             [:list       '(1 (2))            '()        '()]
-             [:record     (->Rec 1)           (->Rec 1)  {}]
-             [:record-in  {:r (->Rec 1)}      {}         {}]
-             [:empty-map  {}                  {}         {}]
-             [:empty-vec  []                  []         []]]]
+            [[:map        {:a {:b 1}}      {}           {}]
+             [:sorted-map sorted-map-input {}           {}]
+             [:vector     [1 [2]]          []           []]
+             [:vector-nil [1 nil]          []           []]
+             [:vector-nan [nan]            []           []]
+             [:set        #{1 #{2}}        #{}          #{}]
+             [:sorted-set sorted-set-input (sorted-set) (sorted-set)]
+             [:list       '(1 (2))         '()          '()]
+             [:record     (->Rec 1)        (->Rec 1)    {}]
+             [:record-in  {:r (->Rec 1)}   {}           {}]
+             [:empty-map  {}               {}           {}]
+             [:empty-vec  []               []           []]]]
       (testing (name label)
         (is (same-type? alts (diff/alterations x x)))
         (is (same-type? rems (diff/removals x x)))
