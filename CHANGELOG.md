@@ -4,7 +4,11 @@
 
 - Performance: `alterations` and `removals` return at once when old and new
   collections are `identical?`, so subtrees shared by reference are not
-  walked. Output is unchanged, in value and type.
+  walked. Output is unchanged, in value and type. In ClojureScript,
+  diffing a collection against itself no longer reports a NaN it holds,
+  because NaN is not equal to itself there.
+- Performance: list diffs are built with `rseq`, and `vec-removals` seeds its
+  transient without a temporary vector.
 
 ## 0.4.0
 
