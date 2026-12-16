@@ -75,6 +75,12 @@
            (core/diff old new)))
     (is (= new (core/patch old (core/diff old new))))))
 
+;; A NaN key never matches itself in a lookup, so the full walk reported a
+;; small map with a NaN key as different from itself.
+(deftest nan-key-map-diffed-against-itself
+  (let [m {nan 1}]
+    (is (= [{} {}] (core/diff m m)))))
+
 (deftest vector-with-appended-nil
   (is (= [[:+ nil] []] (core/diff [] [nil])))
   (let [v []]
