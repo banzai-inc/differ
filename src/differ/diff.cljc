@@ -79,7 +79,7 @@
         (and (sequential? state) (sequential? new-state))
         (if (vector? new-state)
           (vec-alterations state new-state)
-          (into (list) (reverse (vec-alterations state new-state))))
+          (into () (rseq (vec-alterations state new-state))))
 
         (and (set? state) (set? new-state))
         (set/difference new-state state)
@@ -143,7 +143,7 @@
         (and (sequential? state) (sequential? new-state))
         (if (vector? new-state)
           (vec-removals state new-state)
-          (into (list) (reverse (vec-removals state new-state))))
+          (into () (rseq (vec-removals state new-state))))
 
         (and (set? state) (set? new-state))
         (set/difference state new-state)
