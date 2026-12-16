@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1
+
+- Performance: `alterations` and `removals` return at once when old and new
+  collections are `identical?`, so subtrees shared by reference are not
+  walked. Output is unchanged, in value and type.
+
 ## 0.4.0
 
 - Update dependencies and build targets

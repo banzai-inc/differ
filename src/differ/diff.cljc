@@ -9,6 +9,21 @@
 
 (declare alterations removals)
 
+(defn- same-walkable?
+  "True when both arguments are the same map, sequential or set. Other
+  collection types are not walked, so they are not short-cut either."
+  [state new-state]
+  (and (identical? state new-state)
+       (or (map? state) (sequential? state) (set? state))))
+
+(defn- no-diff
+  "The diff of a map, sequential or set against itself, in the type the
+  walkers return."
+  [coll]
+  (cond (map? coll) {}
+        (vector? coll) []
+        (sequential? coll) '()
+        :else (empty coll)))
 
 (defn- map-alterations [state new-state]
   (loop [[e & es] (seq new-state)
@@ -54,6 +69,9 @@
   [state new-state]
   (cond (or (record? state) (record? new-state))
         new-state
+
+        (same-walkable? state new-state)
+        (no-diff state)
 
         (and (map? state) (map? new-state))
         (map-alterations state new-state)
@@ -115,6 +133,9 @@
 
         (not (and (coll? state) (coll? new-state)))
         state
+
+        (same-walkable? state new-state)
+        (no-diff state)
 
         (and (map? state) (map? new-state))
         (map-removals state new-state)
