@@ -110,7 +110,7 @@
     (loop [idx 0
            [old-val & old-rest :as old-coll] state
            [new-val & new-rest :as new-coll] new-state
-           rem (transient (conj empty-state diff))]
+           rem (-> empty-state transient (conj! diff))]
       (if-not (and (seq old-coll) (seq new-coll))
         (let [base (persistent! rem)]
           (if (and (= 1 (count base))
